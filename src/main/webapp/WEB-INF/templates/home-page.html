@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:classappend="${theme == 'dark'} ? 'bg-dark text-white' : 'bg-light text-dark'">
+<head>
+  <meta charset="UTF-8">
+  <title>RikkeiMall - Dark Mode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body th:classappend="${theme == 'dark'} ? 'bg-dark text-white' : 'bg-light text-dark'">
+
+<div class="container mt-5">
+  <div class="card"
+       th:classappend="${theme == 'dark'} ? 'bg-secondary text-white' : 'bg-white text-dark'">
+    <div class="card-body">
+      <h1 class="h3 mb-4">RikkeiMall</h1>
+
+      <div class="alert"
+           th:classappend="${theme == 'dark'} ? 'alert-warning' : 'alert-info'">
+        Giao diện hiện tại:
+        <strong th:text="${themeText}">Light Mode</strong>
+      </div>
+
+      <form th:action="@{/change-theme}" method="post" class="mb-4">
+        <div class="form-group">
+          <label for="theme">Chọn giao diện</label>
+          <select name="theme" id="theme" class="form-control">
+            <option value="light" th:selected="${theme == 'light'}">Light Mode</option>
+            <option value="dark" th:selected="${theme == 'dark'}">Dark Mode</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Lưu giao diện</button>
+      </form>
+
+      <h2 class="h5 mb-3">Danh sách sản phẩm</h2>
+      <ul class="list-group">
+        <li class="list-group-item" th:classappend="${theme == 'dark'} ? 'bg-dark text-white border-light' : ''">Áo thun nam</li>
+        <li class="list-group-item" th:classappend="${theme == 'dark'} ? 'bg-dark text-white border-light' : ''">Quần jean nữ</li>
+        <li class="list-group-item" th:classappend="${theme == 'dark'} ? 'bg-dark text-white border-light' : ''">Giày thể thao</li>
+        <li class="list-group-item" th:classappend="${theme == 'dark'} ? 'bg-dark text-white border-light' : ''">Balo thời trang</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
